@@ -1,0 +1,484 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================
+   TALES OF GREY - DESIGN TOKENS
+   Warm, organic palette with OKLCH colors
+   ============================================ */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* Custom brand colors */
+  --color-cream: var(--cream);
+  --color-warm-brown: var(--warm-brown);
+  --color-soft-beige: var(--soft-beige);
+  --color-accent-gold: var(--accent-gold);
+
+  /* Shadcn mappings */
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  /* Animation tokens */
+  --animate-infinite-ribbon: infinite-ribbon var(--ribbon-duration, 20s) linear infinite;
+  --animate-infinite-ribbon-reverse: infinite-ribbon-reverse var(--ribbon-duration, 20s) linear infinite;
+}
+
+:root {
+  --radius: 0.625rem;
+
+  /* ========== MODERN EDITORIAL PALETTE ========== */
+  /* High contrast, sophisticated, bold */
+
+  /* Off-white background - not stark, slightly warm */
+  --cream: oklch(0.98 0.005 90);
+  /* Deep charcoal - almost black but softer */
+  --charcoal: oklch(0.15 0.01 270);
+  /* Warm stone for subtle elements */
+  --stone: oklch(0.92 0.01 90);
+  /* Accent - refined terracotta/rust */
+  --accent-warm: oklch(0.55 0.12 35);
+
+  /* ========== SEMANTIC TOKENS ========== */
+  --background: oklch(0.985 0.003 90);
+  --foreground: oklch(0.12 0.01 270);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.12 0.01 270);
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.12 0.01 270);
+
+  /* Primary: Deep charcoal - bold and editorial */
+  --primary: oklch(0.18 0.01 270);
+  --primary-foreground: oklch(0.98 0.005 90);
+
+  /* Secondary: Warm stone */
+  --secondary: oklch(0.94 0.008 85);
+  --secondary-foreground: oklch(0.20 0.01 270);
+
+  /* Muted: Light grey */
+  --muted: oklch(0.95 0.005 90);
+  --muted-foreground: oklch(0.45 0.01 270);
+
+  /* Accent: Refined terracotta */
+  --accent: oklch(0.55 0.12 35);
+  --accent-foreground: oklch(0.98 0.005 90);
+
+  --destructive: oklch(0.55 0.22 25);
+  --border: oklch(0.90 0.005 90);
+  --input: oklch(0.92 0.005 90);
+  --ring: oklch(0.55 0.12 35);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  /* Typography - Headings use serif feel */
+  h1,
+  h2,
+  h3 {
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* ============================================
+   GSAP ANIMATION UTILITIES
+   ============================================ */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Container utility */
+.container-custom {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .container-custom {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* Floating card shadow */
+.floating-card {
+  box-shadow:
+    0 4px 6px -1px oklch(0.12 0.01 270 / 0.06),
+    0 10px 15px -3px oklch(0.12 0.01 270 / 0.08);
+}
+
+/* Hover lift effect */
+.hover-lift {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 10px 20px -5px oklch(0.12 0.01 270 / 0.1),
+    0 20px 40px -10px oklch(0.12 0.01 270 / 0.12);
+}
+
+/* 3D Perspective utilities for GSAP */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Custom cursor for interactive elements */
+.cursor-magnetic {
+  cursor: pointer;
+}
+
+/* Selection styling */
+::selection {
+  background: oklch(0.55 0.12 35 / 0.2);
+  color: oklch(0.12 0.01 270);
+}
+
+/* Smooth image loading */
+img {
+  transition: opacity 0.3s ease-in-out;
+}
+
+/* Focus visible for accessibility */
+*:focus-visible {
+  outline: 2px solid oklch(0.55 0.12 35);
+  outline-offset: 2px;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ============================================
+   INFINITE RIBBON ANIMATIONS
+   ============================================ */
+
+@keyframes infinite-ribbon {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes infinite-ribbon-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.animate-infinite-ribbon {
+  animation: infinite-ribbon var(--ribbon-duration, 20s) linear infinite;
+}
+
+.animate-infinite-ribbon-reverse {
+  animation: infinite-ribbon-reverse var(--ribbon-duration, 20s) linear infinite;
+}
+
+/* ============================================
+   BLUR REVEAL ANIMATION
+   ============================================ */
+
+@keyframes blur-reveal {
+  0% {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(20px);
+  }
+
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+.blur-reveal {
+  animation: blur-reveal var(--blur-duration, 1s) ease-out var(--blur-delay, 0s) forwards;
+}
+
+/* ============================================
+   FLOATING ANIMATION
+   ============================================ */
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+}
+
+@keyframes float-slow {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes float-reverse {
+
+  0%,
+  100% {
+    transform: translateY(-10px);
+  }
+
+  50% {
+    transform: translateY(0);
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: float-reverse 5s ease-in-out infinite;
+}
+
+/* ============================================
+   SHIMMER & GLOW EFFECTS
+   ============================================ */
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(90deg,
+      transparent 0%,
+      oklch(0.55 0.12 35 / 0.1) 50%,
+      transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px oklch(0.55 0.12 35 / 0.2);
+  }
+
+  50% {
+    box-shadow: 0 0 40px oklch(0.55 0.12 35 / 0.4);
+  }
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* ============================================
+   GRADIENT MESH BACKGROUNDS
+   ============================================ */
+
+.gradient-mesh {
+  background:
+    radial-gradient(ellipse at 20% 30%, oklch(0.55 0.12 35 / 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 70%, oklch(0.55 0.08 50 / 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, oklch(0.60 0.05 85 / 0.04) 0%, transparent 60%);
+}
+
+.gradient-mesh-subtle {
+  background:
+    radial-gradient(ellipse at 30% 20%, oklch(0.55 0.12 35 / 0.04) 0%, transparent 40%),
+    radial-gradient(ellipse at 70% 80%, oklch(0.50 0.08 55 / 0.03) 0%, transparent 40%);
+}
+
+/* ============================================
+   DECORATIVE SHAPES
+   ============================================ */
+
+.decorative-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, oklch(0.55 0.12 35 / 0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.decorative-blur {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+/* ============================================
+   CARD ENHANCEMENTS
+   ============================================ */
+
+.card-glow {
+  position: relative;
+}
+
+.card-glow::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(135deg,
+      oklch(0.55 0.12 35 / 0.2) 0%,
+      transparent 50%,
+      oklch(0.55 0.12 35 / 0.1) 100%);
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.card-glow:hover::before {
+  opacity: 1;
+}
+
+/* ============================================
+   TESTIMONIAL CARD STYLES
+   ============================================ */
+
+.testimonial-ribbon-card {
+  background: linear-gradient(135deg, oklch(1 0 0) 0%, oklch(0.98 0.005 90) 100%);
+  border: 1px solid oklch(0.90 0.01 85);
+  box-shadow:
+    0 4px 15px oklch(0.12 0.01 270 / 0.08),
+    0 1px 3px oklch(0.12 0.01 270 / 0.05);
+}
+
+/* ============================================
+   FAQ ACCORDION ENHANCEMENTS
+   ============================================ */
+
+.faq-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: oklch(0.55 0.12 35 / 0.1);
+  color: oklch(0.55 0.12 35);
+  font-size: 0.875rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+/* 3D Transform Utilities */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+.rotate-y-0 {
+  transform: rotateY(0deg);
+}
+
+.flip-card-inner {
+  transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Elastic-ish ease */
+}
+
+.group:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
