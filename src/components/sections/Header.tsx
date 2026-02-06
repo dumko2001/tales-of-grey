@@ -105,19 +105,19 @@ export default function Header() {
             <header
                 ref={headerRef}
                 className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${isScrolled
-                    ? "bg-background/90 backdrop-blur-md shadow-sm py-3 border-b border-border/40"
-                    : "bg-gradient-to-b from-black/50 to-transparent py-5"
+                    ? "bg-primary/95 backdrop-blur-md shadow-sm py-4 border-b border-primary-foreground/10"
+                    : "bg-transparent py-6"
                     }`}
             >
                 <div className="container-custom">
                     <nav className="flex items-center justify-between">
                         {/* Logo */}
-                        <a
-                            ref={logoRef}
-                            href="/"
-                            className={`text-2xl font-serif tracking-tight hover:opacity-80 transition-opacity ${isScrolled ? "text-foreground" : "text-white"}`}
-                        >
-                            Tales of Grey
+                        <a href="/" className="relative w-40 h-14 flex items-center justify-start group">
+                            <img
+                                src="/TOG.png"
+                                alt="Tales of Grey"
+                                className="absolute -left-6 top-1/2 -translate-y-1/2 w-[170px] max-w-none h-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                            />
                         </a>
 
                         {/* Desktop Nav */}
@@ -126,7 +126,7 @@ export default function Header() {
                                 <button
                                     key={link.href}
                                     onClick={() => scrollToSection(link.href)}
-                                    className={`text-sm hover:text-opacity-80 transition-colors relative group font-medium ${isScrolled ? "text-foreground" : "text-white/90"}`}
+                                    className={`text-sm hover:text-opacity-80 transition-colors relative group font-medium ${isScrolled ? "text-primary-foreground" : "text-white/90"}`}
                                 >
                                     {link.label}
                                     <span className={`absolute -bottom-1 left-0 w-0 h-0.5 transition-all duration-300 group-hover:w-full ${isScrolled ? "bg-accent" : "bg-white"}`} />
@@ -139,7 +139,7 @@ export default function Header() {
                             <Button
                                 size="sm"
                                 onClick={handleBooking}
-                                variant="editorial"
+                                variant={isScrolled ? "secondary" : "editorial"}
                                 className="rounded-full px-6 shadow-md hover:shadow-lg transition-all"
                             >
                                 <WhatsAppIcon className="w-4 h-4 mr-2" />

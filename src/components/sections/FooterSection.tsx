@@ -190,7 +190,7 @@ export default function FooterSection() {
                     <Button
                         size="lg"
                         onClick={handlePricingInquiry}
-                        className="rounded-full px-12 py-7 text-lg font-medium bg-stone-900 text-white hover:bg-stone-800 shadow-2xl hover:shadow-3xl transition-all group"
+                        className="rounded-full px-12 py-7 text-lg font-medium bg-primary text-primary-foreground hover:bg-primary/90 shadow-2xl hover:shadow-3xl transition-all group"
                     >
                         <WhatsAppIcon className="w-5 h-5 mr-2 group-hover:scale-110 transition-transform" />
                         Get Pricing on WhatsApp
@@ -218,10 +218,8 @@ export default function FooterSection() {
             {/* Footer */}
             <footer
                 ref={footerRef}
-                className="py-16 md:py-20 relative overflow-hidden"
-                style={{
-                    background: "oklch(0.20 0.04 55)",
-                }}
+                className="py-16 md:py-20 relative overflow-hidden bg-primary"
+                style={{}}
             >
                 {/* Subtle gradient overlay */}
                 <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/20 pointer-events-none" />

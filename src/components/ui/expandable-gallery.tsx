@@ -20,8 +20,8 @@ import { X, ChevronLeft, ChevronRight } from "lucide-react";
 const PHOTOS = [
     {
         id: "photo-1",
-        src: "/portfolio-1.jpg",
-        alt: "Newborn Sleeping",
+        src: "/gallery-images/img-1.jpeg",
+        alt: "Portfolio Highlight 1",
         rotation: -15,
         x: -90,
         y: 10,
@@ -29,8 +29,8 @@ const PHOTOS = [
     },
     {
         id: "photo-2",
-        src: "/portfolio-2.jpg",
-        alt: "Family Portrait",
+        src: "/gallery-images/img-2.jpeg",
+        alt: "Portfolio Highlight 2",
         rotation: -3,
         x: -10,
         y: -15,
@@ -38,8 +38,8 @@ const PHOTOS = [
     },
     {
         id: "photo-3",
-        src: "/hero-baby.jpg",
-        alt: "Baby Close-up",
+        src: "/gallery-images/img-3.jpeg",
+        alt: "Portfolio Highlight 3",
         rotation: 12,
         x: 75,
         y: 5,
@@ -47,23 +47,48 @@ const PHOTOS = [
     },
     {
         id: "photo-4",
-        src: "/portfolio-3.jpg",
-        alt: "Cake Smash",
+        src: "/gallery-images/img-4.jpeg",
+        alt: "Portfolio Image 4",
     },
     {
         id: "photo-5",
-        src: "/portfolio-4.jpg",
-        alt: "Maternity",
+        src: "/gallery-images/img-5.jpeg",
+        alt: "Portfolio Image 5",
     },
     {
         id: "photo-6",
-        src: "/portfolio-5.jpg",
-        alt: "Baby Smiling",
+        src: "/gallery-images/img-6.jpeg",
+        alt: "Portfolio Image 6",
     },
     {
         id: "photo-7",
-        src: "/portfolio-6.jpg",
-        alt: "Baby Feet Details",
+        src: "/gallery-images/img-7.jpeg",
+        alt: "Portfolio Image 7",
+    },
+    {
+        id: "photo-8",
+        src: "/gallery-images/img-8.jpeg",
+        alt: "Portfolio Image 8",
+    },
+    {
+        id: "photo-9",
+        src: "/gallery-images/img-9.jpeg",
+        alt: "Portfolio Image 9",
+    },
+    {
+        id: "photo-10",
+        src: "/gallery-images/img-10.jpeg",
+        alt: "Portfolio Image 10",
+    },
+    {
+        id: "photo-11",
+        src: "/gallery-images/img-11.jpeg",
+        alt: "Portfolio Image 11",
+    },
+    {
+        id: "photo-12",
+        src: "/gallery-images/img-12.jpeg",
+        alt: "Portfolio Image 12",
     },
 ];
 

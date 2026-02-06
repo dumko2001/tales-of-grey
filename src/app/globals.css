@@ -67,7 +67,7 @@
   --accent-warm: oklch(0.55 0.12 35);
 
   /* ========== SEMANTIC TOKENS ========== */
-  --background: oklch(0.985 0.003 90);
+  --background: #ffffff;
   --foreground: oklch(0.12 0.01 270);
 
   --card: oklch(1 0 0);
@@ -76,8 +76,8 @@
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.12 0.01 270);
 
-  /* Primary: Deep charcoal - bold and editorial */
-  --primary: oklch(0.18 0.01 270);
+  /* Primary: Deep teal - user requested */
+  --primary: #1e5a4c;
   --primary-foreground: oklch(0.98 0.005 90);
 
   /* Secondary: Warm stone */
@@ -88,14 +88,14 @@
   --muted: oklch(0.95 0.005 90);
   --muted-foreground: oklch(0.45 0.01 270);
 
-  /* Accent: Refined terracotta */
-  --accent: oklch(0.55 0.12 35);
+  /* Accent: Teal (matching Primary as requested) */
+  --accent: #1e5a4c;
   --accent-foreground: oklch(0.98 0.005 90);
 
   --destructive: oklch(0.55 0.22 25);
   --border: oklch(0.90 0.005 90);
   --input: oklch(0.92 0.005 90);
-  --ring: oklch(0.55 0.12 35);
+  --ring: #1e5a4c;
 }
 
 @layer base {
@@ -105,6 +105,8 @@
 
   body {
     @apply bg-background text-foreground antialiased;
+    margin: 0;
+    padding: 0;
   }
 
   /* Typography - Headings use serif feel */
@@ -454,6 +456,7 @@ img {
   font-weight: 600;
   flex-shrink: 0;
 }
+
 /* 3D Transform Utilities */
 .perspective-1000 {
   perspective: 1000px;
@@ -476,7 +479,8 @@ img {
 }
 
 .flip-card-inner {
-  transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Elastic-ish ease */
+  transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  /* Elastic-ish ease */
 }
 
 .group:hover .flip-card-inner {

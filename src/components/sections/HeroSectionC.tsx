@@ -153,7 +153,7 @@ export default function HeroSectionC() {
                             }}
                         >
                             <Image
-                                src="/hero-baby.jpg"
+                                src="/hero.jpg.jpeg"
                                 alt="Sleeping newborn baby"
                                 fill
                                 className="object-cover"

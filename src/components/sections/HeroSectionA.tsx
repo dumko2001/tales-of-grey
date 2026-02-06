@@ -82,7 +82,7 @@ export default function HeroSectionA() {
                 className="absolute inset-0 z-0"
             >
                 <Image
-                    src="/hero-baby-ai.png"
+                    src="/hero.jpg.jpeg"
                     alt="Newborn baby photography"
                     fill
                     className="object-cover"
@@ -90,7 +90,7 @@ export default function HeroSectionA() {
                     quality={90}
                 />
                 {/* Gradient overlay - Darker on right for text legibility, clear on left for baby */}
-                <div className="absolute inset-0 bg-gradient-to-l from-background/90 via-background/50 to-transparent" />
+                {/* Gradient overlay removed as requested */}
             </div>
 
             {/* Content */}
@@ -103,7 +103,7 @@ export default function HeroSectionA() {
                     <h1 className="reveal-item text-5xl md:text-6xl lg:text-7xl font-medium leading-[1.1] mb-6 tracking-tight">
                         <span className="text-foreground">Capturing the</span>
                         <br />
-                        <span className="text-accent">First Chapter</span>
+                        <span className="text-primary">First Chapter</span>
                     </h1>
 
                     {/* Subheadline */}
